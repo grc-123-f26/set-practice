@@ -1,4 +1,5 @@
 import java.util.Set;
+import java.util.HashSet;
 
 /**
  * The CommonElementsFinder class provides a method for finding common elements
@@ -14,8 +15,21 @@ public class CommonElementsFinder {
      * @return a Set<Integer> containing the integers that are present in both arrays
      */
     public static Set<Integer> findCommonElements(int[] array1, int[] array2) {
+        Set<Integer> firstSet = new HashSet<>();
+        for (int num : array1)
+        {
+            firstSet.add(num);
+        }
+        Set<Integer> finalSet = new HashSet<>();
+        for (int num : array2)
+        {
+            if (firstSet.contains(num))
+            {
+                finalSet.add(num);
+            }
+        }
         // TODO
-        return null;
+        return finalSet;
     }
 
 
