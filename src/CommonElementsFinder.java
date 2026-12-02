@@ -15,6 +15,12 @@ public class CommonElementsFinder {
      */
     public static Set<Integer> findCommonElements(int[] array1, int[] array2) {
         // TODO
+        Set<String> SortCommonSet1 = new HashSet<>();
+        Set<String> SortCommonSet2 = new HashSet<>();
+        for(int i = 0; i < array1.length; i++)
+        {
+
+        }
         return null;
     }
 
