@@ -1,3 +1,5 @@
+import java.util.*;
+
 /**
  * The UniqueCharacterChecker class provides a method to check if all characters
  * in a given word are unique.
@@ -12,10 +14,19 @@ public class UniqueCharacterChecker {
      */
     public static boolean hasUniqueCharacters(String word) {
         // TODO: implement this!
-        
+        Set<Character> checker = new HashSet<>();
+
+        for(int i = 0; i < word.length(); i++) {
+            char c = word.charAt(i);
+            if(checker.contains(c)) {
+                return false;
+            }
+            checker.add(c);
+        }
+        return true;
+
         // Requirement: This must run in O(n) time, where n is the number of characters in the word
         // Hint: Stuck? Consider looking up "charAt" and seeing how it can help you
-        return false;
     }
 
     public static void main(String[] args) {
