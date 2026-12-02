@@ -1,3 +1,6 @@
+import java.util.HashSet;
+import java.util.Set;
+
 /**
  * The UniqueCharacterChecker class provides a method to check if all characters
  * in a given word are unique.
@@ -10,12 +13,21 @@ public class UniqueCharacterChecker {
      * @param word the string to be checked for unique characters
      * @return true if all characters in the word are unique; false otherwise
      */
-    public static boolean hasUniqueCharacters(String word) {
-        // TODO: implement this!
-        // Requirement: This must run in O(n) time, where n is the number of characters in the word
-        // Hint: Stuck? Consider looking up "charAt" and seeing how it can help you
-        return false;
+   public static boolean hasUniqueCharacters(String word) {
+    Set<Character> letters = new HashSet<>();
+
+    for (int i = 0; i < word.length(); i++) {
+        char letter = word.charAt(i);
+
+        if (letters.contains(letter)) {
+            return false;
+        }
+
+        letters.add(letter);
     }
+
+    return true;
+}
 
     public static void main(String[] args) {
         String word1 = "hello";
