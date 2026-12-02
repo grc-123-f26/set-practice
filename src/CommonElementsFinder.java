@@ -15,10 +15,17 @@ public class CommonElementsFinder {
      * @return a Set<Integer> containing the integers that are present in both arrays
      */
     public static Set<Integer> findCommonElements(int[] array1, int[] array2) {
-        //for (num :
+        //var >> Set<Integer> commonNums
+        //for (int i >> array1) {for (int j >> array2) if (array1[i] == array2[j])}
         //add to Set<Integer> commonNums
         Set<Integer> commonNums = new HashSet<>();
-        
+        for (int i = 0; i < array1.length; i++) {
+            for(int j = 0; j < array2.length; j++) {
+                if (array1[i] == array2[j]) {
+                    commonNums.add(array1[i]);
+                }
+            }
+        }
         return commonNums;
     }
 
