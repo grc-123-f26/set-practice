@@ -1,4 +1,7 @@
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 
 /**
  * The DuplicateRemover class provides a method to remove duplicate words
@@ -15,7 +18,16 @@ public class DuplicateRemover {
      */
     public static List<String> sortAndRemoveDuplicates(String[] words) {
         // TODO
-        return null;
+        if (words == null) {
+            return new ArrayList<>();
+        }
+
+        Set<String> sorted = new TreeSet<>();
+        for (String word : words) {
+            sorted.add(word);
+        }
+
+        return new ArrayList<>(sorted);
     }
 
     public static void main(String[] args) {
