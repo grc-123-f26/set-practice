@@ -1,3 +1,5 @@
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * The UniqueCharacterChecker class provides a method to check if all characters
@@ -15,7 +17,16 @@ public class UniqueCharacterChecker {
         // TODO: implement this!
         // Requirement: This must run in O(n) time, where n is the number of characters in the word
         // Hint: Stuck? Consider looking up "charAt" and seeing how it can help you
-        return false;
+        Set<Integer> unique = new HashSet<>();
+
+        for (int i = 0; i < word.length(); i++) {
+            int letter = word.charAt(i);
+            if (!unique.add(letter)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public static void main(String[] args) {
