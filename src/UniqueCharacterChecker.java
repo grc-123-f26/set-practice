@@ -1,3 +1,7 @@
+import java.util.*;
+
+import javax.xml.stream.events.Characters;
+
 /**
  * The UniqueCharacterChecker class provides a method to check if all characters
  * in a given word are unique.
@@ -14,7 +18,16 @@ public class UniqueCharacterChecker {
         // TODO: implement this!
         // Requirement: This must run in O(n) time, where n is the number of characters in the word
         // Hint: Stuck? Consider looking up "charAt" and seeing how it can help you
+        if (word == null) return true;
+        Set<Character> sortedSet = new HashSet<>(); 
+        for (int i = 0; i < word.length(); i++) {
+           char currentChar = word.charAt(i);
+
+           if (!sortedSet.add(currentChar)) return false;
+        }
+
         return false;
+        
     }
 
     public static void main(String[] args) {

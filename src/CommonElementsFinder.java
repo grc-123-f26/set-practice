@@ -1,3 +1,4 @@
+import java.util.HashSet;
 import java.util.Set;
 
 /**
@@ -14,13 +15,21 @@ public class CommonElementsFinder {
      * @return a Set<Integer> containing the integers that are present in both arrays
      */
     public static Set<Integer> findCommonElements(int[] array1, int[] array2) {
-        // TODO
-        return null;
+        Set<Integer> set = new HashSet<>();
+        for (int num : array1) {
+            set.add(num);
+        }
+        Set<Integer> set2 = new HashSet<>();
+        for (int num : array2) {
+            if (set.contains(num)) set2.add(num);
+        }
+        
+        return set2;
     }
 
 
     public static void main(String[] args) {
-        int[] array1 = {1, 2, 3, 4, 5};
+        int[] array1 = {1, 2, 3, 4, 5, 7};
         int[] array2 = {4, 5, 6, 7, 8};
 
         Set<Integer> common = findCommonElements(array1, array2);
